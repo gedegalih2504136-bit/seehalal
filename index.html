@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#073B3A"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>SeeHalal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Concept: a calm, premium mobile app column. Deep teal bands, gold used only for the logo ring and the premium crown. */
+:root{
+--bg:#EEF4F3;--surface:#FFFFFF;--ink:#0D2B2A;--muted:#587472;--line:#D3E2DF;--soft:#E4EFED;
+--teal:#0B5D5A;--teal-ink:#FFFFFF;--hdr:#073B3A;--hdr-ink:#FFFFFF;--gold:#C9A25B;
+--ok:#17653F;--okbg:#E1F2E8;--warn:#8A5C0A;--warnbg:#FAEFD3;--bad:#A12B2B;--badbg:#F8E0DE;
+--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%230B5D5A' stroke-opacity='.11' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 46c0-15 11-26 26-28 2 15-7 28-26 28zM22 46l17-17'/%3E%3Cpath d='M96 112c0-13 9-22 22-24 1 13-6 24-22 24zM96 112l14-14'/%3E%3Cpath d='M104 30a9 9 0 1 0 7 13 7 7 0 1 1-7-13z'/%3E%3Cpath d='M56 100l3.5 7 7.5 1-5.5 5 1.5 7.5-7-3.8-7 3.8 1.5-7.5-5.5-5 7.5-1z'/%3E%3C/g%3E%3C/svg%3E");
+--font:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Arabic','Noto Sans JP','Noto Sans KR','Noto Sans SC',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%232AB3A6' stroke-opacity='.13' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 46c0-15 11-26 26-28 2 15-7 28-26 28zM22 46l17-17'/%3E%3Cpath d='M96 112c0-13 9-22 22-24 1 13-6 24-22 24zM96 112l14-14'/%3E%3Cpath d='M104 30a9 9 0 1 0 7 13 7 7 0 1 1-7-13z'/%3E%3Cpath d='M56 100l3.5 7 7.5 1-5.5 5 1.5 7.5-7-3.8-7 3.8 1.5-7.5-5.5-5 7.5-1z'/%3E%3C/g%3E%3C/svg%3E");
+--bg:#061A1A;--surface:#0D2828;--ink:#E4F1EF;--muted:#8DB0AC;--line:#1B4140;--soft:#12302F;
+--teal:#2AB3A6;--teal-ink:#03211F;--hdr:#04201F;--hdr-ink:#F2FAF9;--gold:#D6B46E;
+--ok:#6FD6A0;--okbg:#10382A;--warn:#EBC272;--warnbg:#3A2D0E;--bad:#F29A96;--badbg:#401C1C;color-scheme:dark}}
+:root[data-theme="dark"]{
+--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%232AB3A6' stroke-opacity='.13' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 46c0-15 11-26 26-28 2 15-7 28-26 28zM22 46l17-17'/%3E%3Cpath d='M96 112c0-13 9-22 22-24 1 13-6 24-22 24zM96 112l14-14'/%3E%3Cpath d='M104 30a9 9 0 1 0 7 13 7 7 0 1 1-7-13z'/%3E%3Cpath d='M56 100l3.5 7 7.5 1-5.5 5 1.5 7.5-7-3.8-7 3.8 1.5-7.5-5.5-5 7.5-1z'/%3E%3C/g%3E%3C/svg%3E");
+--bg:#061A1A;--surface:#0D2828;--ink:#E4F1EF;--muted:#8DB0AC;--line:#1B4140;--soft:#12302F;
+--teal:#2AB3A6;--teal-ink:#03211F;--hdr:#04201F;--hdr-ink:#F2FAF9;--gold:#D6B46E;
+--ok:#6FD6A0;--okbg:#10382A;--warn:#EBC272;--warnbg:#3A2D0E;--bad:#F29A96;--badbg:#401C1C;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg) var(--pat);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;margin:0}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+.shell{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;border-inline:1px solid var(--line)}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hd{background:var(--hdr);color:var(--hdr-ink);padding-block:14px;display:flex;align-items:center;gap:12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hdr);z-index:10}
+.hd h1{font-size:17px;font-weight:700;margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.brand b{font-size:19px;font-weight:800;letter-spacing:.2px}
+.iconbtn{background:rgba(255,255,255,.1);border:0;border-radius:10px;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;color:var(--hdr-ink);cursor:pointer;flex:none}
+.iconbtn:hover{background:rgba(255,255,255,.18)}
+[dir=rtl] .flip{transform:scaleX(-1)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.hd :focus-visible,.hero :focus-visible{outline-color:var(--gold)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:700;background:rgba(255,255,255,.12);color:var(--hdr-ink)}
+.pill.gold svg{color:var(--gold)}
+main{flex:1;padding-block:18px;display:flex;flex-direction:column;gap:16px}
+.nav{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);display:flex;padding-block:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+.nav button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;color:var(--muted);font-size:11px;font-weight:600;cursor:pointer;min-width:0}
+.nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav button[aria-current=page]{color:var(--teal)}
+.h2{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);padding:5px;border-radius:14px}
+.seg button{border:0;background:none;border-radius:10px;padding:10px 8px;text-align:start;cursor:pointer;min-width:0}
+.seg button b{display:block;font-size:14px;font-weight:700}
+.seg button small{display:block;font-size:11.5px;color:var(--muted);line-height:1.3;margin-top:2px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--teal-ink)}
+.seg button[aria-pressed=true] small{color:inherit;opacity:.85}
+.hero{position:relative;overflow:hidden;background:var(--hdr);color:var(--hdr-ink);border:0;border-radius:16px;padding:22px 18px;display:flex;align-items:center;gap:16px;width:100%;text-align:start;cursor:pointer}
+.hero .big{width:60px;height:60px;border-radius:16px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:var(--gold);flex:none}
+.hero b{display:block;font-size:19px;font-weight:800}
+.hero small{display:block;font-size:13px;opacity:.8;margin-top:2px}
+.row{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;text-align:start;cursor:pointer;min-width:0}
+.row .ri{color:var(--teal);flex:none}
+.row .rt{flex:1;min-width:0}
+.row b{display:block;font-weight:700}
+.row small{display:block;color:var(--muted);font-size:12.5px}
+.list{display:flex;flex-direction:column;gap:8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:13px;font-weight:600;color:var(--muted)}
+.in{height:46px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 12px;font-size:16px;width:100%;min-width:0}
+.in:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 25%,transparent)}
+.btn{background:var(--teal);color:var(--teal-ink);border:0;border-radius:12px;padding:0 18px;height:48px;font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;text-decoration:none}
+.btn.ghost{background:none;color:var(--teal);border:1px solid var(--line)}
+.btn.sm{height:38px;width:auto;font-size:13px;padding:0 14px}
+.btn:disabled{opacity:.55;cursor:default}
+.err{color:var(--bad);background:var(--badbg);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.note{color:var(--muted);font-size:12.5px;line-height:1.45}
+.link{background:none;border:0;color:var(--teal);font-weight:700;cursor:pointer;padding:8px 0;text-align:center;width:100%}
+.otp{background:var(--soft);border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;font-size:13px}
+.otp b{font-size:22px;letter-spacing:6px;color:var(--teal)}
+.preview{border:1.5px dashed var(--line);border-radius:14px;min-height:190px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);padding:16px;overflow:hidden;background:var(--surface)}
+.preview img{max-height:300px;max-width:100%;border-radius:10px;display:block}
+.res{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.res .rh{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.res .rs{font-size:22px;font-weight:800;line-height:1.1}
+.res .rp{font-size:13px;opacity:.85;margin-top:2px}
+.res.ok .rh{background:var(--okbg);color:var(--ok)}
+.res.warn .rh{background:var(--warnbg);color:var(--warn)}
+.res.bad .rh{background:var(--badbg);color:var(--bad)}
+.res .rb{padding:14px 16px}
+.res ul{margin:0 0 10px;padding-inline-start:18px}
+.res li{margin-bottom:4px}
+.badge{display:inline-block;border-radius:6px;padding:2px 8px;font-size:11.5px;font-weight:700}
+.badge.ok{background:var(--okbg);color:var(--ok)}.badge.warn{background:var(--warnbg);color:var(--warn)}.badge.bad{background:var(--badbg);color:var(--bad)}
+.spin{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--teal);border-radius:50%;animation:sp .8s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.busy{display:flex;align-items:center;gap:12px;padding:16px;color:var(--muted)}
+.pl{display:flex;flex-direction:column;gap:3px}
+.pl .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.step{display:flex;align-items:center;justify-content:center;gap:18px}
+.step button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:22px;font-weight:700;cursor:pointer;color:var(--teal)}
+.step output{font-size:30px;font-weight:800;min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
+.meth{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.meth button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 4px;font-weight:600;font-size:13px;cursor:pointer}
+.meth button[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);color:var(--teal)}
+.auth-top{position:relative;overflow:hidden;background:var(--hdr);color:var(--hdr-ink);padding-block:32px 28px}
+.auth-top .row1{display:flex;justify-content:flex-end;margin-bottom:18px}
+.auth-top select{background:rgba(255,255,255,.12);color:var(--hdr-ink);border:0;border-radius:8px;padding:7px 10px;font-size:13px}
+.auth-top select option{color:#111}
+.auth-top h1{font-size:34px;font-weight:800;margin:14px 0 4px;letter-spacing:.2px}
+.auth-top p{margin:0;opacity:.8}
+.k{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.k:last-child{border:0}.k span:first-child{color:var(--muted)}
+select.in{appearance:auto}
+.demo .row{cursor:pointer}
+.deco{position:absolute;pointer-events:none;color:var(--gold);opacity:.18}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cam video{width:100%;max-height:62vh;object-fit:cover;border-radius:14px;background:#000;display:block}
+.mapbox{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft)}
+.mapbox iframe{width:100%;height:240px;border:0;display:block}
+.sec{display:flex;align-items:center;gap:10px;margin:4px 0 8px}
+.sec b{display:flex;align-items:center;gap:6px;font-size:15px}
+.sec small{display:block;color:var(--muted);font-size:12px;line-height:1.35}
+.sec-ic{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.sec-ic.ok{background:var(--ok);color:#fff}.sec-ic.warn{background:var(--warnbg);color:var(--warn)}
+.cnt{font-size:11.5px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--soft);color:var(--muted)}
+.card.cert{border-inline-start:4px solid var(--ok)}
+.card.ing{border-inline-start:4px solid var(--warn)}
+.vb{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;border-radius:99px;padding:2px 9px 2px 6px;font-size:11.5px;font-weight:700}
+.vb.ok{background:var(--ok);color:#fff}.vb.warn{background:var(--warnbg);color:var(--warn)}
+.certline{display:flex;align-items:center;gap:6px;background:var(--okbg);color:var(--ok);border-radius:8px;padding:6px 9px;font-size:12.5px;font-weight:600;margin-top:4px}
+.pbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:2.4s}}
+</style>
+<div id="app" class="shell"></div>
+<input type="file" id="pick" accept="image/*" hidden>
+<input type="file" id="snap" accept="image/*" capture="environment" hidden>
+<script>
+(function(){
+"use strict";
+var LANGS={id:"Bahasa Indonesia",en:"English",ar:"العربية",ms:"Bahasa Melayu",tr:"Türkçe",ja:"日本語",ko:"한국어",zh:"中文",fr:"Français",de:"Deutsch"};
+var LNAME={id:"Indonesian",en:"English",ar:"Arabic",ms:"Malay",tr:"Turkish",ja:"Japanese",ko:"Korean",zh:"Simplified Chinese",fr:"French",de:"German"};
+var LOC={id:"id-ID",en:"en-US",ar:"ar",ms:"ms-MY",tr:"tr-TR",ja:"ja-JP",ko:"ko-KR",zh:"zh-CN",fr:"fr-FR",de:"de-DE"};
+var I={
+en:{tag:"Halal check for travelers",name:"Name",phone:"Phone number",register:"Create account",login:"Sign in",toLogin:"Already have an account? Sign in",toRegister:"New here? Create account",otp:"Verification code",otpSent:"Demo code (simulated SMS):",verify:"Verify and register",demo:"Demo accounts",useAcc:"Use",hello:"Hello",mId:"Indonesia",mW:"Abroad",mIdS:"MUI / BPJPH standard",mWS:"Halal ingredients, certificate optional",scan:"Scan food",left:"Scans left this month",unl:"Unlimited",free:"Free",prem:"Premium",nHome:"Home",nScan:"Scan",nNear:"Nearby",nExp:"Explore",nAcc:"Account",back:"Back",cam:"Take or choose photo",analyze:"Analyze",busy:"Reading the package…",hint:"Photograph the front or the ingredients list. Make sure the text is sharp.",reasons:"Reasons",advice:"Advice",again:"Scan again",halal:"Halal",syub:"Doubtful",haram:"Not halal",disc:"This is an aid, not a fatwa. Check again if in doubt.",out:"Your free scans this month are used up.",up:"Go Premium",nearT:"Halal food nearby",place:"Your city or area",go:"Search",nearN:"AI suggestions from general knowledge. Verify opening hours and halal status before going.",map:"Open in Maps",expT:"Halal picks by country",country:"Country",premT:"SeeHalal Premium",mo:"months",per:"per month",pay:"Pay",sim:"Payment is simulated. No money is charged.",paid:"Premium activated",until:"Active until",out2:"Sign out",lang:"Language",hist:"Recent scans",none:"Nothing yet",err:"Something went wrong. Try again.",noai:"Scanning is not available in this view.",bad:"Enter a name and a valid phone number.",used:"This number is already registered. Sign in instead.",nf:"No account for this name and number.",otpBad:"Wrong code. Check the code shown above.",plan:"Plan",result:"Result",tips:"How to spot halal"},
+id:{tag:"Cek halal untuk traveler",name:"Nama",phone:"Nomor HP",register:"Buat akun",login:"Masuk",toLogin:"Sudah punya akun? Masuk",toRegister:"Baru di sini? Daftar",otp:"Kode verifikasi",otpSent:"Kode demo (SMS simulasi):",verify:"Verifikasi dan daftar",demo:"Akun demo",useAcc:"Pakai",hello:"Halo",mId:"Indonesia",mW:"Luar negeri",mIdS:"Standar MUI / BPJPH",mWS:"Bahan halal, sertifikat tidak wajib",scan:"Scan makanan",left:"Sisa scan bulan ini",unl:"Tanpa batas",free:"Gratis",prem:"Premium",nHome:"Beranda",nScan:"Scan",nNear:"Terdekat",nExp:"Jelajah",nAcc:"Akun",back:"Kembali",cam:"Ambil atau pilih foto",analyze:"Analisis",busy:"Membaca bungkus…",hint:"Foto bagian depan atau daftar komposisi. Pastikan tulisan terlihat jelas.",reasons:"Alasan",advice:"Saran",again:"Scan lagi",halal:"Halal",syub:"Meragukan",haram:"Tidak halal",disc:"Ini bantuan, bukan fatwa. Cek ulang jika ragu.",out:"Scan gratis bulan ini sudah habis.",up:"Beli Premium",nearT:"Makanan halal terdekat",place:"Kota atau daerahmu",go:"Cari",nearN:"Saran AI dari pengetahuan umum. Cek jam buka dan status halal sebelum datang.",map:"Buka di Maps",expT:"Pilihan halal per negara",country:"Negara",premT:"SeeHalal Premium",mo:"bulan",per:"per bulan",pay:"Bayar",sim:"Pembayaran simulasi. Tidak ada uang yang ditagih.",paid:"Premium aktif",until:"Aktif sampai",out2:"Keluar",lang:"Bahasa",hist:"Scan terakhir",none:"Belum ada",err:"Terjadi kesalahan. Coba lagi.",noai:"Scan belum tersedia di tampilan ini.",bad:"Isi nama dan nomor HP yang valid.",used:"Nomor ini sudah terdaftar. Silakan masuk.",nf:"Tidak ada akun dengan nama dan nomor ini.",otpBad:"Kode salah. Cek kode di atas.",plan:"Paket",result:"Hasil",tips:"Cara mengenali halal"},
+ar:{tag:"فحص الحلال للمسافرين",name:"الاسم",phone:"رقم الهاتف",register:"إنشاء حساب",login:"تسجيل الدخول",toLogin:"لديك حساب؟ سجّل الدخول",toRegister:"جديد هنا؟ أنشئ حساباً",otp:"رمز التحقق",otpSent:"رمز تجريبي (رسالة محاكاة):",verify:"تحقق وسجّل",demo:"حسابات تجريبية",useAcc:"استخدم",hello:"مرحباً",mId:"إندونيسيا",mW:"خارج البلاد",mIdS:"معيار MUI / BPJPH",mWS:"مكونات حلال، الشهادة اختيارية",scan:"امسح الطعام",left:"المسوحات المتبقية هذا الشهر",unl:"غير محدود",free:"مجاني",prem:"بريميوم",nHome:"الرئيسية",nScan:"مسح",nNear:"قريب",nExp:"استكشاف",nAcc:"الحساب",back:"رجوع",cam:"التقط أو اختر صورة",analyze:"تحليل",busy:"جارٍ قراءة العبوة…",hint:"صوّر واجهة العبوة أو قائمة المكونات وتأكد من وضوح النص.",reasons:"الأسباب",advice:"نصيحة",again:"مسح مرة أخرى",halal:"حلال",syub:"مشكوك فيه",haram:"غير حلال",disc:"هذه مساعدة وليست فتوى. تحقق مجدداً عند الشك.",out:"انتهت مسوحاتك المجانية لهذا الشهر.",up:"اشترك في بريميوم",nearT:"طعام حلال قريب",place:"مدينتك أو منطقتك",go:"بحث",nearN:"اقتراحات من الذكاء الاصطناعي بناءً على معرفة عامة. تحقق من ساعات العمل والحالة الحلال قبل الذهاب.",map:"افتح في الخرائط",expT:"اختيارات حلال حسب الدولة",country:"الدولة",premT:"SeeHalal بريميوم",mo:"أشهر",per:"شهرياً",pay:"ادفع",sim:"الدفع محاكى. لن يُخصم أي مبلغ.",paid:"تم تفعيل بريميوم",until:"فعّال حتى",out2:"تسجيل الخروج",lang:"اللغة",hist:"آخر المسوحات",none:"لا شيء بعد",err:"حدث خطأ. حاول مجدداً.",noai:"المسح غير متاح في هذا العرض.",bad:"أدخل اسماً ورقم هاتف صالحاً.",used:"هذا الرقم مسجل. سجّل الدخول.",nf:"لا يوجد حساب بهذا الاسم والرقم.",otpBad:"الرمز خاطئ. راجع الرمز أعلاه.",plan:"الباقة",result:"النتيجة",tips:"كيف تتعرف على الحلال"},
+ms:{tag:"Semakan halal untuk pengembara",name:"Nama",phone:"Nombor telefon",register:"Cipta akaun",login:"Log masuk",toLogin:"Sudah ada akaun? Log masuk",toRegister:"Baharu? Daftar",otp:"Kod pengesahan",otpSent:"Kod demo (SMS simulasi):",verify:"Sahkan dan daftar",demo:"Akaun demo",useAcc:"Guna",hello:"Helo",mId:"Indonesia",mW:"Luar negara",mIdS:"Standard MUI / BPJPH",mWS:"Bahan halal, sijil tidak wajib",scan:"Imbas makanan",left:"Baki imbasan bulan ini",unl:"Tanpa had",free:"Percuma",prem:"Premium",nHome:"Utama",nScan:"Imbas",nNear:"Berdekatan",nExp:"Teroka",nAcc:"Akaun",back:"Kembali",cam:"Ambil atau pilih foto",analyze:"Analisis",busy:"Membaca bungkusan…",hint:"Ambil foto bahagian depan atau senarai bahan. Pastikan tulisan jelas.",reasons:"Sebab",advice:"Nasihat",again:"Imbas semula",halal:"Halal",syub:"Meragukan",haram:"Tidak halal",disc:"Ini bantuan, bukan fatwa. Semak semula jika ragu.",out:"Imbasan percuma bulan ini telah habis.",up:"Dapatkan Premium",nearT:"Makanan halal berdekatan",place:"Bandar atau kawasan anda",go:"Cari",nearN:"Cadangan AI daripada pengetahuan umum. Semak waktu operasi dan status halal sebelum pergi.",map:"Buka di Peta",expT:"Pilihan halal mengikut negara",country:"Negara",premT:"SeeHalal Premium",mo:"bulan",per:"sebulan",pay:"Bayar",sim:"Pembayaran adalah simulasi. Tiada wang dicaj.",paid:"Premium diaktifkan",until:"Aktif hingga",out2:"Log keluar",lang:"Bahasa",hist:"Imbasan terkini",none:"Tiada lagi",err:"Berlaku ralat. Cuba lagi.",noai:"Imbasan tidak tersedia dalam paparan ini.",bad:"Masukkan nama dan nombor telefon yang sah.",used:"Nombor ini sudah berdaftar. Sila log masuk.",nf:"Tiada akaun untuk nama dan nombor ini.",otpBad:"Kod salah. Semak kod di atas.",plan:"Pelan",result:"Keputusan",tips:"Cara mengenali halal"},
+tr:{tag:"Gezginler için helal kontrolü",name:"Ad",phone:"Telefon numarası",register:"Hesap oluştur",login:"Giriş yap",toLogin:"Hesabın var mı? Giriş yap",toRegister:"Yeni misin? Hesap oluştur",otp:"Doğrulama kodu",otpSent:"Demo kod (simüle SMS):",verify:"Doğrula ve kaydol",demo:"Demo hesaplar",useAcc:"Kullan",hello:"Merhaba",mId:"Endonezya",mW:"Yurt dışı",mIdS:"MUI / BPJPH standardı",mWS:"Helal içerik, sertifika şart değil",scan:"Yemeği tara",left:"Bu ay kalan tarama",unl:"Sınırsız",free:"Ücretsiz",prem:"Premium",nHome:"Ana sayfa",nScan:"Tara",nNear:"Yakında",nExp:"Keşfet",nAcc:"Hesap",back:"Geri",cam:"Fotoğraf çek veya seç",analyze:"Analiz et",busy:"Paket okunuyor…",hint:"Ön yüzü veya içindekiler listesini çekin. Yazı net olsun.",reasons:"Nedenler",advice:"Öneri",again:"Yeniden tara",halal:"Helal",syub:"Şüpheli",haram:"Helal değil",disc:"Bu bir yardımcıdır, fetva değildir. Şüphede tekrar kontrol edin.",out:"Bu ayki ücretsiz taramalarınız bitti.",up:"Premium'a geç",nearT:"Yakındaki helal yemek",place:"Şehir veya bölge",go:"Ara",nearN:"Genel bilgiye dayalı yapay zekâ önerileri. Gitmeden önce çalışma saatlerini ve helal durumunu doğrulayın.",map:"Haritada aç",expT:"Ülkeye göre helal seçimler",country:"Ülke",premT:"SeeHalal Premium",mo:"ay",per:"aylık",pay:"Öde",sim:"Ödeme simülasyondur. Ücret alınmaz.",paid:"Premium etkinleştirildi",until:"Geçerlilik",out2:"Çıkış yap",lang:"Dil",hist:"Son taramalar",none:"Henüz yok",err:"Bir şeyler ters gitti. Tekrar deneyin.",noai:"Tarama bu görünümde kullanılamıyor.",bad:"Ad ve geçerli bir telefon numarası girin.",used:"Bu numara kayıtlı. Giriş yapın.",nf:"Bu ad ve numara için hesap yok.",otpBad:"Kod yanlış. Yukarıdaki kodu kontrol edin.",plan:"Paket",result:"Sonuç",tips:"Helal nasıl anlaşılır"},
+ja:{tag:"旅行者のためのハラール確認",name:"名前",phone:"電話番号",register:"アカウント作成",login:"ログイン",toLogin:"アカウントをお持ちの方はログイン",toRegister:"初めての方は新規登録",otp:"認証コード",otpSent:"デモコード（SMSシミュレーション）：",verify:"認証して登録",demo:"デモアカウント",useAcc:"使う",hello:"こんにちは",mId:"インドネシア",mW:"海外",mIdS:"MUI / BPJPH 基準",mWS:"原材料がハラールなら認証は不要",scan:"食品をスキャン",left:"今月の残りスキャン",unl:"無制限",free:"無料",prem:"プレミアム",nHome:"ホーム",nScan:"スキャン",nNear:"近く",nExp:"探す",nAcc:"アカウント",back:"戻る",cam:"写真を撮影または選択",analyze:"分析",busy:"パッケージを読み取り中…",hint:"表面または原材料表示を撮影してください。文字がはっきり写るようにします。",reasons:"理由",advice:"アドバイス",again:"もう一度スキャン",halal:"ハラール",syub:"疑わしい",haram:"ハラールではない",disc:"これは補助であり、ファトワではありません。迷う場合は再確認してください。",out:"今月の無料スキャンを使い切りました。",up:"プレミアムにする",nearT:"近くのハラール料理",place:"都市またはエリア",go:"検索",nearN:"一般的な知識に基づくAIの提案です。行く前に営業時間とハラール状況を確認してください。",map:"マップで開く",expT:"国別ハラールおすすめ",country:"国",premT:"SeeHalal プレミアム",mo:"か月",per:"月額",pay:"支払う",sim:"支払いはシミュレーションです。請求は発生しません。",paid:"プレミアムが有効になりました",until:"有効期限",out2:"ログアウト",lang:"言語",hist:"最近のスキャン",none:"まだありません",err:"問題が発生しました。もう一度お試しください。",noai:"この画面ではスキャンを利用できません。",bad:"名前と有効な電話番号を入力してください。",used:"この番号は登録済みです。ログインしてください。",nf:"この名前と番号のアカウントはありません。",otpBad:"コードが違います。上のコードを確認してください。",plan:"プラン",result:"結果",tips:"ハラールの見分け方"},
+ko:{tag:"여행자를 위한 할랄 확인",name:"이름",phone:"전화번호",register:"계정 만들기",login:"로그인",toLogin:"계정이 있나요? 로그인",toRegister:"처음이신가요? 가입",otp:"인증 코드",otpSent:"데모 코드(SMS 시뮬레이션):",verify:"인증 후 가입",demo:"데모 계정",useAcc:"사용",hello:"안녕하세요",mId:"인도네시아",mW:"해외",mIdS:"MUI / BPJPH 기준",mWS:"할랄 원료면 인증서 불필요",scan:"음식 스캔",left:"이번 달 남은 스캔",unl:"무제한",free:"무료",prem:"프리미엄",nHome:"홈",nScan:"스캔",nNear:"주변",nExp:"탐색",nAcc:"계정",back:"뒤로",cam:"사진 촬영 또는 선택",analyze:"분석",busy:"포장을 읽는 중…",hint:"앞면이나 원재료 목록을 촬영하세요. 글자가 선명해야 합니다.",reasons:"이유",advice:"조언",again:"다시 스캔",halal:"할랄",syub:"의심스러움",haram:"할랄 아님",disc:"이 결과는 참고용이며 파트와가 아닙니다. 의심되면 다시 확인하세요.",out:"이번 달 무료 스캔을 모두 사용했습니다.",up:"프리미엄 시작",nearT:"주변 할랄 음식",place:"도시 또는 지역",go:"검색",nearN:"일반 지식에 기반한 AI 추천입니다. 방문 전에 영업시간과 할랄 여부를 확인하세요.",map:"지도에서 열기",expT:"국가별 할랄 추천",country:"국가",premT:"SeeHalal 프리미엄",mo:"개월",per:"월",pay:"결제",sim:"결제는 시뮬레이션이며 요금이 청구되지 않습니다.",paid:"프리미엄이 활성화되었습니다",until:"만료일",out2:"로그아웃",lang:"언어",hist:"최근 스캔",none:"아직 없음",err:"문제가 발생했습니다. 다시 시도하세요.",noai:"이 화면에서는 스캔을 사용할 수 없습니다.",bad:"이름과 올바른 전화번호를 입력하세요.",used:"이미 등록된 번호입니다. 로그인하세요.",nf:"이 이름과 번호의 계정이 없습니다.",otpBad:"코드가 틀렸습니다. 위의 코드를 확인하세요.",plan:"요금제",result:"결과",tips:"할랄 구별 방법"},
+zh:{tag:"旅行者的清真检测",name:"姓名",phone:"手机号码",register:"创建账号",login:"登录",toLogin:"已有账号？去登录",toRegister:"新用户？创建账号",otp:"验证码",otpSent:"演示验证码（模拟短信）：",verify:"验证并注册",demo:"演示账号",useAcc:"使用",hello:"你好",mId:"印度尼西亚",mW:"海外",mIdS:"MUI / BPJPH 标准",mWS:"成分清真即可，认证非必需",scan:"扫描食品",left:"本月剩余扫描次数",unl:"无限",free:"免费",prem:"高级版",nHome:"首页",nScan:"扫描",nNear:"附近",nExp:"探索",nAcc:"账号",back:"返回",cam:"拍照或选择照片",analyze:"分析",busy:"正在识别包装…",hint:"请拍摄包装正面或配料表，确保文字清晰。",reasons:"原因",advice:"建议",again:"再次扫描",halal:"清真",syub:"存疑",haram:"非清真",disc:"结果仅供参考，不是教令。如有疑问请再次确认。",out:"本月免费扫描次数已用完。",up:"升级高级版",nearT:"附近清真餐厅",place:"你的城市或地区",go:"搜索",nearN:"AI 根据通用知识给出的建议。出发前请确认营业时间和清真状态。",map:"在地图中打开",expT:"各国清真推荐",country:"国家",premT:"SeeHalal 高级版",mo:"个月",per:"每月",pay:"支付",sim:"支付为模拟，不会扣款。",paid:"高级版已开通",until:"有效期至",out2:"退出登录",lang:"语言",hist:"最近扫描",none:"暂无",err:"出错了，请重试。",noai:"此视图暂不支持扫描。",bad:"请输入姓名和有效的手机号码。",used:"该号码已注册，请直接登录。",nf:"没有该姓名和号码对应的账号。",otpBad:"验证码错误，请核对上方验证码。",plan:"套餐",result:"结果",tips:"如何识别清真"},
+fr:{tag:"Vérification halal pour voyageurs",name:"Nom",phone:"Numéro de téléphone",register:"Créer un compte",login:"Se connecter",toLogin:"Déjà un compte ? Connectez-vous",toRegister:"Nouveau ? Créer un compte",otp:"Code de vérification",otpSent:"Code démo (SMS simulé) :",verify:"Vérifier et s'inscrire",demo:"Comptes démo",useAcc:"Utiliser",hello:"Bonjour",mId:"Indonésie",mW:"Étranger",mIdS:"Norme MUI / BPJPH",mWS:"Ingrédients halal, certificat facultatif",scan:"Scanner un aliment",left:"Scans restants ce mois-ci",unl:"Illimité",free:"Gratuit",prem:"Premium",nHome:"Accueil",nScan:"Scan",nNear:"À proximité",nExp:"Explorer",nAcc:"Compte",back:"Retour",cam:"Prendre ou choisir une photo",analyze:"Analyser",busy:"Lecture de l'emballage…",hint:"Photographiez l'avant ou la liste des ingrédients. Le texte doit être net.",reasons:"Raisons",advice:"Conseil",again:"Scanner à nouveau",halal:"Halal",syub:"Douteux",haram:"Non halal",disc:"Ceci est une aide, pas une fatwa. Revérifiez en cas de doute.",out:"Vos scans gratuits de ce mois sont épuisés.",up:"Passer à Premium",nearT:"Cuisine halal à proximité",place:"Votre ville ou quartier",go:"Rechercher",nearN:"Suggestions de l'IA fondées sur des connaissances générales. Vérifiez les horaires et le statut halal avant d'y aller.",map:"Ouvrir dans Maps",expT:"Sélection halal par pays",country:"Pays",premT:"SeeHalal Premium",mo:"mois",per:"par mois",pay:"Payer",sim:"Paiement simulé. Aucun montant n'est prélevé.",paid:"Premium activé",until:"Actif jusqu'au",out2:"Se déconnecter",lang:"Langue",hist:"Derniers scans",none:"Rien pour l'instant",err:"Une erreur est survenue. Réessayez.",noai:"Le scan n'est pas disponible dans cette vue.",bad:"Saisissez un nom et un numéro de téléphone valide.",used:"Ce numéro est déjà inscrit. Connectez-vous.",nf:"Aucun compte pour ce nom et ce numéro.",otpBad:"Code incorrect. Vérifiez le code ci-dessus.",plan:"Offre",result:"Résultat",tips:"Reconnaître le halal"},
+de:{tag:"Halal-Check für Reisende",name:"Name",phone:"Telefonnummer",register:"Konto erstellen",login:"Anmelden",toLogin:"Schon ein Konto? Anmelden",toRegister:"Neu hier? Konto erstellen",otp:"Bestätigungscode",otpSent:"Democode (simulierte SMS):",verify:"Bestätigen und registrieren",demo:"Demo-Konten",useAcc:"Nutzen",hello:"Hallo",mId:"Indonesien",mW:"Ausland",mIdS:"MUI / BPJPH-Standard",mWS:"Halal-Zutaten, Zertifikat optional",scan:"Essen scannen",left:"Verbleibende Scans diesen Monat",unl:"Unbegrenzt",free:"Kostenlos",prem:"Premium",nHome:"Start",nScan:"Scan",nNear:"In der Nähe",nExp:"Entdecken",nAcc:"Konto",back:"Zurück",cam:"Foto aufnehmen oder wählen",analyze:"Analysieren",busy:"Verpackung wird gelesen…",hint:"Fotografiere die Vorderseite oder die Zutatenliste. Der Text muss scharf sein.",reasons:"Gründe",advice:"Hinweis",again:"Erneut scannen",halal:"Halal",syub:"Zweifelhaft",haram:"Nicht halal",disc:"Dies ist eine Hilfe, keine Fatwa. Bei Zweifel erneut prüfen.",out:"Deine kostenlosen Scans für diesen Monat sind aufgebraucht.",up:"Premium holen",nearT:"Halal-Essen in der Nähe",place:"Deine Stadt oder Gegend",go:"Suchen",nearN:"KI-Vorschläge aus allgemeinem Wissen. Öffnungszeiten und Halal-Status vorher prüfen.",map:"In Maps öffnen",expT:"Halal-Tipps nach Land",country:"Land",premT:"SeeHalal Premium",mo:"Monate",per:"pro Monat",pay:"Bezahlen",sim:"Die Zahlung ist simuliert. Es wird nichts abgebucht.",paid:"Premium aktiviert",until:"Aktiv bis",out2:"Abmelden",lang:"Sprache",hist:"Letzte Scans",none:"Noch nichts",err:"Etwas ist schiefgelaufen. Versuche es erneut.",noai:"Scannen ist in dieser Ansicht nicht verfügbar.",bad:"Gib einen Namen und eine gültige Telefonnummer ein.",used:"Diese Nummer ist bereits registriert. Bitte anmelden.",nf:"Kein Konto für diesen Namen und diese Nummer.",otpBad:"Falscher Code. Prüfe den Code oben.",plan:"Tarif",result:"Ergebnis",tips:"Halal erkennen"}
+};
+var X={
+en:{outS:"Your free searches this month are used up.",leftS:"Searches left this month"},
+id:{outS:"Pencarian gratis bulan ini sudah habis.",leftS:"Sisa pencarian bulan ini"},
+ar:{outS:"انتهت عمليات البحث المجانية لهذا الشهر.",leftS:"عمليات البحث المتبقية هذا الشهر"},
+ms:{outS:"Carian percuma bulan ini telah habis.",leftS:"Baki carian bulan ini"},
+tr:{outS:"Bu ayki ücretsiz aramalarınız bitti.",leftS:"Bu ay kalan arama"},
+ja:{outS:"今月の無料検索を使い切りました。",leftS:"今月の残り検索回数"},
+ko:{outS:"이번 달 무료 검색을 모두 사용했습니다.",leftS:"이번 달 남은 검색"},
+zh:{outS:"本月免费搜索次数已用完。",leftS:"本月剩余搜索次数"},
+fr:{outS:"Vos recherches gratuites de ce mois sont épuisées.",leftS:"Recherches restantes ce mois-ci"},
+de:{outS:"Deine kostenlosen Suchen für diesen Monat sind aufgebraucht.",leftS:"Verbleibende Suchen diesen Monat"}
+};
+var Y={en:"Your Premium has ended. Renew to scan without limits.",id:"Premium kamu sudah berakhir. Perpanjang untuk scan tanpa batas.",ar:"انتهى اشتراك بريميوم. جدّد للمسح دون حدود.",ms:"Premium anda telah tamat. Perbaharui untuk imbasan tanpa had.",tr:"Premium süreniz bitti. Sınırsız tarama için yenileyin.",ja:"プレミアムの期限が切れました。更新すると無制限にスキャンできます。",ko:"프리미엄이 만료되었습니다. 갱신하면 무제한으로 스캔할 수 있습니다.",zh:"高级版已到期。续订后可无限扫描。",fr:"Votre Premium a expiré. Renouvelez pour scanner sans limite.",de:"Dein Premium ist abgelaufen. Verlängere für unbegrenztes Scannen."};
+Object.keys(X).forEach(function(l){Object.keys(X[l]).forEach(function(k){I[l][k]=X[l][k]});I[l].ended=Y[l]});
+var ZK=["certT","certS","ingT","ingS","viewCert","myLoc","locating","locErr","camOpen","gallery","shoot","camErr","close","route","certNo"];
+var Z={
+id:["Terverifikasi halal","Sertifikat halal terlampir, bisa dicek","Bahan halal, belum bersertifikat","Bahan terdeteksi halal, sertifikat belum dilampirkan","Cek sertifikat","Pakai lokasi saya","Mencari lokasimu…","Lokasi tidak bisa diakses. Izinkan akses lokasi di browser atau ketik kotamu.","Buka kamera","Pilih dari galeri","Ambil foto","Kamera tidak bisa dibuka di sini. Izinkan akses kamera atau pakai tombol galeri.","Tutup","Rute","No."],
+en:["Verified halal","Halal certificate attached, can be checked","Halal ingredients, not certified","Ingredients look halal, no certificate attached yet","Check certificate","Use my location","Finding your location…","Can't access your location. Allow location access in your browser or type your city.","Open camera","Choose from gallery","Take photo","The camera can't open here. Allow camera access or use the gallery button.","Close","Directions","No."],
+ar:["حلال موثّق","شهادة حلال مرفقة ويمكن التحقق منها","مكونات حلال، دون شهادة","المكونات تبدو حلالاً، لم تُرفق شهادة بعد","تحقق من الشهادة","استخدم موقعي","جارٍ تحديد موقعك…","تعذّر الوصول إلى موقعك. اسمح بالوصول إلى الموقع أو اكتب مدينتك.","افتح الكاميرا","اختر من المعرض","التقط صورة","تعذّر فتح الكاميرا هنا. اسمح بالوصول إلى الكاميرا أو استخدم زر المعرض.","إغلاق","الاتجاهات","رقم"],
+ms:["Halal disahkan","Sijil halal dilampirkan, boleh disemak","Bahan halal, belum bersijil","Bahan kelihatan halal, sijil belum dilampirkan","Semak sijil","Guna lokasi saya","Mencari lokasi anda…","Lokasi tidak dapat diakses. Benarkan akses lokasi atau taip bandar anda.","Buka kamera","Pilih dari galeri","Ambil foto","Kamera tidak dapat dibuka di sini. Benarkan akses kamera atau guna butang galeri.","Tutup","Arah","No."],
+tr:["Doğrulanmış helal","Helal sertifikası ekli, kontrol edilebilir","Helal içerik, sertifikasız","İçerik helal görünüyor, sertifika henüz eklenmedi","Sertifikayı kontrol et","Konumumu kullan","Konumun bulunuyor…","Konuma erişilemiyor. Tarayıcıda konum iznini ver veya şehrini yaz.","Kamerayı aç","Galeriden seç","Fotoğraf çek","Kamera burada açılamıyor. Kamera iznini ver veya galeri düğmesini kullan.","Kapat","Yol tarifi","No."],
+ja:["認証済みハラール","ハラール認証書あり・確認可能","原材料はハラール・認証なし","原材料はハラールと判定、認証書は未提出","認証書を確認","現在地を使う","現在地を取得中…","位置情報にアクセスできません。ブラウザで許可するか、都市名を入力してください。","カメラを開く","ギャラリーから選ぶ","撮影","ここではカメラを開けません。カメラを許可するか、ギャラリーを使ってください。","閉じる","経路","番号"],
+ko:["인증된 할랄","할랄 인증서 첨부, 확인 가능","할랄 원료, 인증 없음","원료는 할랄로 보이나 인증서 미첨부","인증서 확인","내 위치 사용","위치를 찾는 중…","위치에 접근할 수 없습니다. 브라우저에서 위치 권한을 허용하거나 도시를 입력하세요.","카메라 열기","갤러리에서 선택","사진 찍기","여기서는 카메라를 열 수 없습니다. 카메라 권한을 허용하거나 갤러리 버튼을 사용하세요.","닫기","길찾기","번호"],
+zh:["已认证清真","附有清真证书，可查验","清真原料，未认证","原料判定为清真，尚未提供证书","查看证书","使用我的位置","正在获取位置…","无法获取位置。请在浏览器中允许定位，或输入你的城市。","打开相机","从相册选择","拍照","此处无法打开相机。请允许相机权限或使用相册按钮。","关闭","路线","编号"],
+fr:["Halal certifié","Certificat halal joint, vérifiable","Ingrédients halal, non certifié","Ingrédients jugés halal, aucun certificat joint","Voir le certificat","Utiliser ma position","Recherche de votre position…","Position inaccessible. Autorisez la localisation ou saisissez votre ville.","Ouvrir la caméra","Choisir dans la galerie","Prendre la photo","La caméra ne peut pas s'ouvrir ici. Autorisez la caméra ou utilisez la galerie.","Fermer","Itinéraire","N°"],
+de:["Verifiziert halal","Halal-Zertifikat liegt vor, prüfbar","Halal-Zutaten, nicht zertifiziert","Zutaten wirken halal, kein Zertifikat hinterlegt","Zertifikat prüfen","Meinen Standort nutzen","Standort wird ermittelt…","Kein Zugriff auf den Standort. Erlaube den Standort im Browser oder gib deine Stadt ein.","Kamera öffnen","Aus Galerie wählen","Foto aufnehmen","Die Kamera lässt sich hier nicht öffnen. Erlaube den Kamerazugriff oder nutze die Galerie.","Schließen","Route","Nr."]
+};
+Object.keys(Z).forEach(function(l){ZK.forEach(function(k,i){I[l][k]=Z[l][i]})});
+var QK=["left","leftS","out","outS","locDenied","locIp","mapsNear"];
+var Q={
+id:["Sisa scan gratis","Sisa pencarian gratis","Jatah 2 scan gratis untuk akun ini sudah habis.","Jatah 2 pencarian gratis untuk akun ini sudah habis.","Akses lokasi ditolak atau diblokir browser. Aktifkan izin lokasi, atau buka Google Maps di bawah.","Lokasi GPS tidak tersedia, jadi dipakai perkiraan lokasi dari jaringan internet.","Cari restoran halal terdekat di Google Maps"],
+en:["Free scans left","Free searches left","Your 2 free scans for this account are used up.","Your 2 free searches for this account are used up.","Location access was denied or blocked by the browser. Turn on location permission, or open Google Maps below.","GPS isn't available, so an approximate location from your network is used.","Find nearby halal food in Google Maps"],
+ar:["المسوحات المجانية المتبقية","عمليات البحث المجانية المتبقية","استُخدمت المسوحات المجانية الاثنتان لهذا الحساب.","استُخدمت عمليتا البحث المجانيتان لهذا الحساب.","رُفض الوصول إلى الموقع أو حظره المتصفح. فعّل إذن الموقع أو افتح خرائط Google أدناه.","نظام GPS غير متاح، لذا يُستخدم موقع تقريبي من الشبكة.","ابحث عن طعام حلال قريب في خرائط Google"],
+ms:["Baki imbasan percuma","Baki carian percuma","2 imbasan percuma untuk akaun ini telah habis.","2 carian percuma untuk akaun ini telah habis.","Akses lokasi ditolak atau disekat pelayar. Hidupkan kebenaran lokasi, atau buka Google Maps di bawah.","GPS tidak tersedia, jadi lokasi anggaran daripada rangkaian digunakan.","Cari makanan halal berdekatan di Google Maps"],
+tr:["Kalan ücretsiz tarama","Kalan ücretsiz arama","Bu hesabın 2 ücretsiz taraması bitti.","Bu hesabın 2 ücretsiz araması bitti.","Konum erişimi reddedildi veya tarayıcı engelledi. Konum iznini aç ya da aşağıdan Google Haritalar'ı aç.","GPS yok, ağdan yaklaşık konum kullanılıyor.","Yakındaki helal yemekleri Google Haritalar'da bul"],
+ja:["残りの無料スキャン","残りの無料検索","このアカウントの無料スキャン2回を使い切りました。","このアカウントの無料検索2回を使い切りました。","位置情報が拒否またはブロックされました。位置情報を許可するか、下のGoogleマップを開いてください。","GPSが使えないため、ネットワークからのおおよその位置を使います。","近くのハラール料理をGoogleマップで探す"],
+ko:["남은 무료 스캔","남은 무료 검색","이 계정의 무료 스캔 2회를 모두 사용했습니다.","이 계정의 무료 검색 2회를 모두 사용했습니다.","위치 접근이 거부되었거나 브라우저가 차단했습니다. 위치 권한을 켜거나 아래 Google 지도를 여세요.","GPS를 사용할 수 없어 네트워크 기반 대략적 위치를 사용합니다.","Google 지도에서 주변 할랄 음식 찾기"],
+zh:["剩余免费扫描","剩余免费搜索","此账号的2次免费扫描已用完。","此账号的2次免费搜索已用完。","定位被拒绝或被浏览器阻止。请开启定位权限，或打开下方的 Google 地图。","无法使用 GPS，已改用网络估算的大致位置。","在 Google 地图中查找附近清真美食"],
+fr:["Scans gratuits restants","Recherches gratuites restantes","Les 2 scans gratuits de ce compte sont épuisés.","Les 2 recherches gratuites de ce compte sont épuisées.","L'accès à la position est refusé ou bloqué par le navigateur. Activez la localisation, ou ouvrez Google Maps ci-dessous.","GPS indisponible : position approximative issue du réseau.","Trouver du halal à proximité dans Google Maps"],
+de:["Verbleibende Gratis-Scans","Verbleibende Gratis-Suchen","Die 2 Gratis-Scans dieses Kontos sind aufgebraucht.","Die 2 Gratis-Suchen dieses Kontos sind aufgebraucht.","Standortzugriff abgelehnt oder vom Browser blockiert. Erlaube den Standort oder öffne unten Google Maps.","Kein GPS verfügbar, daher wird ein ungefährer Standort aus dem Netz genutzt.","Halal-Essen in der Nähe in Google Maps finden"]
+};
+Object.keys(Q).forEach(function(l){QK.forEach(function(k,i){I[l][k]=Q[l][i]})});
+var LK={
+id:["Nomor ini belum terdaftar di browser ini. Akun tersimpan di browser/HP tempat kamu mendaftar. Kalau pakai browser lain, daftar ulang.","Nama tidak cocok dengan nomor ini. Pakai nama yang sama seperti saat daftar."],
+en:["This number isn't registered in this browser. Accounts are saved in the browser/phone you signed up on. On another browser, register again.","The name doesn't match this number. Use the name you registered with."],
+ar:["هذا الرقم غير مسجل في هذا المتصفح. يُحفظ الحساب في المتصفح أو الهاتف الذي سجّلت منه. سجّل مجدداً إن استخدمت متصفحاً آخر.","الاسم لا يطابق هذا الرقم. استخدم الاسم نفسه الذي سجّلت به."],
+ms:["Nombor ini belum berdaftar dalam pelayar ini. Akaun disimpan dalam pelayar/telefon tempat anda mendaftar. Jika guna pelayar lain, daftar semula.","Nama tidak sepadan dengan nombor ini. Guna nama yang sama seperti semasa mendaftar."],
+tr:["Bu numara bu tarayıcıda kayıtlı değil. Hesaplar kaydolduğun tarayıcıda/telefonda saklanır. Başka tarayıcıdaysan yeniden kaydol.","Ad bu numarayla eşleşmiyor. Kaydolurken kullandığın adı gir."],
+ja:["この番号はこのブラウザに登録されていません。アカウントは登録したブラウザ／端末に保存されます。別のブラウザでは再登録してください。","名前がこの番号と一致しません。登録時と同じ名前を使ってください。"],
+ko:["이 번호는 이 브라우저에 등록되어 있지 않습니다. 계정은 가입한 브라우저/휴대폰에 저장됩니다. 다른 브라우저라면 다시 가입하세요.","이름이 이 번호와 일치하지 않습니다. 가입할 때와 같은 이름을 입력하세요."],
+zh:["此号码未在本浏览器注册。账号保存在你注册时使用的浏览器/手机中。如使用其他浏览器，请重新注册。","姓名与该号码不匹配。请使用注册时的姓名。"],
+fr:["Ce numéro n'est pas inscrit dans ce navigateur. Le compte est enregistré dans le navigateur/téléphone d'inscription. Sur un autre navigateur, inscrivez-vous à nouveau.","Le nom ne correspond pas à ce numéro. Utilisez le nom de l'inscription."],
+de:["Diese Nummer ist in diesem Browser nicht registriert. Konten werden im Browser/Handy der Registrierung gespeichert. In einem anderen Browser bitte neu registrieren.","Der Name passt nicht zu dieser Nummer. Nutze den Namen aus der Registrierung."]
+};
+Object.keys(LK).forEach(function(l){I[l].nfPhone=LK[l][0];I[l].nfName=LK[l][1]});
+var CODES=["JP","KR","CN","TH","SG","MY","VN","IN","TR","AE","SA","EG","MA","GB","FR","DE","IT","NL","ES","US","CA","AU","NZ","RU"];
+var DEMO=[{name:"Demo Premium",phone:"081111111111",prem:true},{name:"Demo Gratis",phone:"082222222222",prem:false}];
+var P={
+home:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+scan:'<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/>',
+pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+back:'<path d="M15 18l-6-6 6-6"/>',
+check:'<path d="M5 12l5 5 9-10"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>',
+help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>',
+crown:'<path d="M3 7l4 4 5-7 5 7 4-4-2 12H5z"/>',
+cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/>',
+chev:'<path d="M9 6l6 6-6 6"/>',
+badge:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
+leaf:'<path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14zM5 19l7-7"/>',
+route:'<path d="M3 11l18-8-8 18-2-8z"/>',
+loc:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>'
+};
+function ic(n,s){s=s||22;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[n]+'</svg>'}
+function logo(s){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="var(--gold)" stroke-width="2"/><path d="M9.5 16.5l4.5 4.5 8.5-9.5" fill="none" stroke="var(--hdr-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+function leaf(s,pos){return '<svg class="deco" style="'+pos+'" width="'+s+'" height="'+s+'" viewBox="0 0 120 120" aria-hidden="true"><path d="M8 112C40 92 70 62 108 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><g fill="currentColor"><path d="M26 100c-12 0-20-8-22-20 12-2 22 6 22 20z"/><path d="M44 86c-2-12 4-22 16-26 4 12-2 22-16 26z"/><path d="M58 72c-12 0-20-8-22-18 12-2 22 4 22 18z"/><path d="M76 54c-2-12 4-22 16-26 4 12-2 22-16 26z"/><path d="M90 38c-12 0-18-8-20-18 12-2 20 4 20 18z"/></g></svg>'}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+var KEY="seehalal.v1";
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+var DB=load()||{};
+DB.users=DB.users||{};DB.mode=DB.mode||"id";
+// Samakan format nomor: +62 812…, 62812…, 0812…, 812… -> 0812…
+function normPhone(s){var d=String(s||"").replace(/\D/g,"");if(d.indexOf("62")===0)d="0"+d.slice(2);else if(d.charAt(0)==="8")d="0"+d;return d}
+function normName(s){return String(s||"").trim().replace(/\s+/g," ").toLowerCase()}
+// Pindahkan akun lama yang tersimpan dengan format nomor berbeda
+Object.keys(DB.users).forEach(function(k){var n=normPhone(k);if(n!==k){if(!DB.users[n]){DB.users[n]=DB.users[k];DB.users[n].phone=n}delete DB.users[k];if(DB.session===k)DB.session=n}});
+DEMO.forEach(function(d){
+  var u=DB.users[d.phone];
+  if(!u){DB.users[d.phone]={name:d.name,phone:d.phone,premiumUntil:d.prem?"2099-12-31T00:00:00.000Z":null,usage:{m:"",c:0},history:[],demo:true}}
+  else if(d.prem){u.premiumUntil="2099-12-31T00:00:00.000Z"}
+});
+function detect(){
+  var n=((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase();
+  var b=n.slice(0,2);if(b==="in")b="id";
+  return I[b]?b:"en";
+}
+if(!DB.lang||!I[DB.lang])DB.lang=detect();
+if(DB.session&&!DB.users[DB.session])DB.session=null;
+save();
+
+function t(k){return (I[DB.lang]&&I[DB.lang][k])||I.en[k]||k}
+function me(){return DB.session?DB.users[DB.session]:null}
+function isPrem(u){return !!(u&&u.premiumUntil&&new Date(u.premiumUntil)>new Date())}
+function curM(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
+var FREE=2;
+function usg(u){
+  // Kuota gratis berlaku per akun (total, tidak reset tiap bulan)
+  if(!u.free||typeof u.free!=="object")u.free={scan:0,near:0,exp:0};
+  return u.free;
+}
+function left(u,k){return isPrem(u)?Infinity:Math.max(0,FREE-(usg(u)[k]||0))}
+function bump(u,k){var x=usg(u);x[k]=(x[k]||0)+1;save()}
+function qtxt(u,k){var l=left(u,k);return l===Infinity?t("unl"):l+" / "+FREE}
+function outBox(k){return '<div class="card" style="text-align:center"><div style="color:var(--gold);display:flex;justify-content:center">'+ic("crown",34)+'</div><p style="font-weight:800;font-size:17px;margin:6px 0 4px">'+t(k==="scan"?"out":"outS")+'</p><p class="note" style="margin:0 0 12px">'+t("premT")+' · '+t("unl")+'</p><button class="btn" data-a="go" data-v="premium">'+ic("crown",18)+t("up")+'</button></div>'}
+function fmtDate(s){var d=new Date(s);if(d.getFullYear()>=2090)return t("unl");try{return d.toLocaleDateString(LOC[DB.lang],{year:"numeric",month:"short",day:"numeric"})}catch(e){return d.toDateString()}}
+function mapUrl(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}
+function regionName(c){try{return new Intl.DisplayNames([LOC[DB.lang]],{type:"region"}).of(c)||c}catch(e){return c}}
+
+var sample=null;
+try{if(window.claude&&window.claude.use){window.claude.use("sample").then(function(s){sample=s||null}).catch(function(){})}}catch(e){}
+
+var S={scr:DB.session?"home":"auth",stack:[],am:"login",step:1,f:{name:"",phone:"",code:""},otp:null,err:"",file:null,url:null,busy:false,res:null,
+  near:{q:"",busy:false,list:null,err:"",coords:null,loc:false},exp:{cc:"JP",busy:false,data:null,err:""},months:1,method:"QRIS",pay:"idle",
+  cam:{stream:null,err:""}};
+var app=document.getElementById("app");
+
+function stopCam(){if(S.cam.stream){try{S.cam.stream.getTracks().forEach(function(x){x.stop()})}catch(e){}S.cam.stream=null}S.cam.err=""}
+function go(s){stopCam();S.stack.push(S.scr);S.scr=s;S.err="";render();window.scrollTo(0,0)}
+function back(){stopCam();S.scr=S.stack.pop()||"home";S.err="";render();window.scrollTo(0,0)}
+function tab(s){stopCam();S.stack=s==="home"?[]:["home"];S.scr=s;S.err="";render();window.scrollTo(0,0)}
+
+function modeSeg(compact){
+  return '<div class="seg" role="group">'+
+  ["id","world"].map(function(m){
+    var on=DB.mode===m;
+    return '<button data-a="mode" data-v="'+m+'" aria-pressed="'+on+'"><b>'+t(m==="id"?"mId":"mW")+'</b>'+(compact?'':'<small>'+t(m==="id"?"mIdS":"mWS")+'</small>')+'</button>';
+  }).join("")+'</div>';
+}
+function histRows(u,n){
+  var h=(u.history||[]).slice(0,n);
+  if(!h.length)return '<p class="note">'+t("none")+'</p>';
+  return '<div class="list">'+h.map(function(x){
+    var c=x.status==="halal"?"ok":x.status==="haram"?"bad":"warn";
+    var l=x.status==="halal"?t("halal"):x.status==="haram"?t("haram"):t("syub");
+    return '<div class="row" style="cursor:default"><div class="rt"><b>'+esc(x.product||"—")+'</b><small>'+esc(new Date(x.t).toLocaleDateString(LOC[DB.lang],{day:"numeric",month:"short"}))+' · '+t(x.mode==="id"?"mId":"mW")+'</small></div><span class="badge '+c+'">'+l+'</span></div>';
+  }).join("")+'</div>';
+}
+
+function authView(){
+  var reg=S.am==="register";
+  var h='<div class="auth-top pad">'+leaf(190,"inset-inline-end:-14px;bottom:-22px")+'<div class="row1"><select id="lang" data-ch="lang" aria-label="'+t("lang")+'">'+Object.keys(LANGS).map(function(k){return '<option value="'+k+'"'+(k===DB.lang?" selected":"")+'>'+LANGS[k]+'</option>'}).join("")+'</select></div>'+logo(46)+'<h1>SeeHalal</h1><p>'+t("tag")+'</p></div>';
+  h+='<main class="pad">';
+  if(reg&&S.step>1){
+    h+='<button class="link" data-a="regback" style="text-align:start;width:auto;display:flex;align-items:center;gap:4px"><span class="flip">'+ic("back",18)+'</span>'+t("back")+'</button>';
+  }
+  h+='<div class="card"><div class="field"><label for="f-name">'+t("name")+'</label><input class="in" id="f-name" data-in="name" autocomplete="name" value="'+esc(S.f.name)+'"'+(reg&&S.step>1?" disabled":"")+'></div>';
+  h+='<div class="field"><label for="f-phone">'+t("phone")+'</label><input class="in" id="f-phone" data-in="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" value="'+esc(S.f.phone)+'"'+(reg&&S.step>1?" disabled":"")+'></div>';
+  if(reg&&S.step>1){
+    h+='<div class="otp"><span>'+t("otpSent")+'</span><b dir="ltr">'+S.otp+'</b></div>';
+    h+='<div class="field"><label for="f-code">'+t("otp")+'</label><input class="in" id="f-code" data-in="code" inputmode="numeric" maxlength="4" autocomplete="one-time-code" value="'+esc(S.f.code)+'"></div>';
+  }
+  if(S.err)h+='<div class="err" role="alert" style="margin-bottom:12px">'+esc(S.err)+'</div>';
+  h+='<button class="btn" data-a="'+(reg?(S.step>1?"verify":"reg1"):"login")+'">'+t(reg?(S.step>1?"verify":"register"):"login")+'</button></div>';
+  h+='<button class="link" data-a="am">'+t(reg?"toLogin":"toRegister")+'</button>';
+  if(!reg){
+    h+='<div class="demo"><p class="h2">'+t("demo")+'</p><div class="list">'+DEMO.map(function(d){
+      return '<button class="row" data-a="demo" data-v="'+d.phone+'"><span class="ri">'+ic(d.prem?"crown":"user",20)+'</span><span class="rt"><b>'+esc(d.name)+'</b><small dir="ltr" style="text-align:start">'+d.phone+' · '+t(d.prem?"prem":"free")+'</small></span><span class="badge '+(d.prem?"ok":"warn")+'">'+t("useAcc")+'</span></button>';
+    }).join("")+'</div></div>';
+  }
+  return h+'</main>';
+}
+
+function homeView(u){
+  var l=left(u,"scan");
+  var h='<div><p style="margin:0;font-size:22px;font-weight:800">'+t("hello")+', '+esc(u.name.split(" ")[0])+'</p></div>';
+  if(u.premiumUntil&&!isPrem(u))h+='<button class="row" data-a="go" data-v="premium" style="background:var(--warnbg);color:var(--warn);border-color:var(--warnbg)"><span class="ri" style="color:var(--gold)">'+ic("crown",22)+'</span><span class="rt"><b>'+t("ended")+'</b></span></button>';
+  h+=modeSeg(true);
+  h+='<button class="hero" data-a="tab" data-v="scan">'+leaf(130,"inset-inline-end:-6px;bottom:-14px")+'<span class="big">'+ic("scan",32)+'</span><span><b>'+t("scan")+'</b><small>'+t("left")+': '+(l===Infinity?t("unl"):l+" / "+FREE)+'</small></span></button>';
+  h+='<div class="list"><button class="row" data-a="tab" data-v="near"><span class="ri">'+ic("pin",22)+'</span><span class="rt"><b>'+t("nearT")+'</b><small>'+t("leftS")+': '+qtxt(u,"near")+'</small></span><span class="flip" style="color:var(--muted)">'+ic("chev",18)+'</span></button>';
+  h+='<button class="row" data-a="tab" data-v="explore"><span class="ri">'+ic("globe",22)+'</span><span class="rt"><b>'+t("expT")+'</b><small>'+t("leftS")+': '+qtxt(u,"exp")+'</small></span><span class="flip" style="color:var(--muted)">'+ic("chev",18)+'</span></button>';
+  if(!isPrem(u))h+='<button class="row" data-a="go" data-v="premium"><span class="ri" style="color:var(--gold)">'+ic("crown",22)+'</span><span class="rt"><b>'+t("up")+'</b><small>'+t("scan")+': '+t("unl")+'</small></span><span class="flip" style="color:var(--muted)">'+ic("chev",18)+'</span></button>';
+  h+='</div>';
+  h+='<div><p class="h2">'+t("hist")+'</p>'+histRows(u,3)+'</div>';
+  return h;
+}
+
+function resultView(){
+  var r=S.res;if(!r)return "";
+  if(r.out)return "";
+  if(r.err)return '<div class="err" role="alert">'+esc(r.err)+'</div>';
+  var c=r.status==="halal"?"ok":r.status==="haram"?"bad":"warn";
+  var l=r.status==="halal"?t("halal"):r.status==="haram"?t("haram"):t("syub");
+  var icn=c==="ok"?"check":c==="bad"?"x":"help";
+  var h='<div class="res '+c+'"><div class="rh">'+ic(icn,34)+'<div><div class="rs">'+l+'</div>'+(r.product?'<div class="rp">'+esc(r.product)+'</div>':'')+'</div></div><div class="rb">';
+  if(r.reasons&&r.reasons.length)h+='<p class="h2">'+t("reasons")+'</p><ul>'+r.reasons.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>';
+  if(r.advice)h+='<p class="h2" style="margin-top:12px">'+t("advice")+'</p><p style="margin:0 0 4px">'+esc(r.advice)+'</p>';
+  h+='</div></div><p class="note">'+t("disc")+'</p><button class="btn ghost" data-a="again">'+t("again")+'</button>';
+  return h;
+}
+function scanView(u){
+  var l=left(u,"scan");
+  var h=modeSeg(true);
+  h+='<p class="note" style="margin:-6px 0 0">'+t("left")+': <b>'+(l===Infinity?t("unl"):l+" / "+FREE)+'</b></p>';
+  if(l===0)h+=outBox("scan");
+  if(S.cam.stream){
+    h+='<div class="cam"><video id="vid" playsinline muted autoplay></video></div>';
+    h+='<div class="btns"><button class="btn" data-a="shoot">'+ic("cam",20)+t("shoot")+'</button><button class="btn ghost" data-a="camclose">'+t("close")+'</button></div>';
+    return h;
+  }
+  h+='<div class="preview">'+(S.url?'<img src="'+S.url+'" alt="">':'<span>'+t("hint")+'</span>')+'</div>';
+  h+='<div class="btns"><button class="btn'+(S.file?' ghost':'')+'" data-a="camopen">'+ic("cam",20)+t("camOpen")+'</button><button class="btn ghost" data-a="pick">'+ic("img",20)+t("gallery")+'</button></div>';
+  if(S.cam.err)h+='<div class="err" role="alert">'+esc(S.cam.err)+'</div>';
+  var done=S.res&&!S.res.err&&!S.res.out;
+  if(S.file&&!done)h+='<button class="btn" data-a="analyze"'+(S.busy||l===0?" disabled":"")+'>'+t("analyze")+'</button>';
+  if(S.busy)h+='<div class="card busy"><div class="spin"></div><span>'+t("busy")+'</span></div>';
+  else h+=resultView();
+  return h;
+}
+
+function isCert(p){return !!p&&(p.cert===true||p.cert==="true")}
+function dirUrl(q){return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(q)}
+function certLink(p){
+  var b=String(p.certBody||"");
+  if(/BPJPH/i.test(b))return "https://bpjph.halal.go.id/";
+  if(/MUI|LPPOM/i.test(b))return "https://halalmui.org/";
+  if(/JAKIM/i.test(b))return "https://www.halal.gov.my/";
+  if(/MUIS/i.test(b))return "https://www.muis.gov.sg/";
+  return "https://www.google.com/search?q="+encodeURIComponent("halal certificate "+p.name+" "+b);
+}
+function placeCard(p,ctx){
+  var c=isCert(p),q=p.name+" "+[p.area||p.city,ctx].filter(Boolean).join(" ");
+  var h='<div class="card '+(c?"cert":"ing")+'"><div class="pl"><div class="t"><b>'+esc(p.name)+'</b></div>';
+  h+=c?'<span class="vb ok">'+ic("badge",15)+t("certT")+'</span>':'<span class="vb warn">'+ic("leaf",15)+t("ingT")+'</span>';
+  h+='<div class="note">'+esc([p.kind,p.area||p.city].filter(Boolean).join(" · "))+'</div>';
+  if(c&&p.certBody)h+='<div class="certline">'+ic("badge",16)+'<span>'+esc(p.certBody)+(p.certNo?' · '+t("certNo")+' <span dir="ltr">'+esc(p.certNo)+'</span>':'')+'</span></div>';
+  if(p.basis||p.why)h+='<div>'+esc(p.basis||p.why)+'</div>';
+  if(p.tip)h+='<div class="note">'+esc(p.tip)+'</div>';
+  h+='<div class="pbtns"><a class="btn ghost sm" target="_blank" rel="noopener" href="'+mapUrl(q)+'">'+ic("ext",16)+t("map")+'</a><a class="btn ghost sm" target="_blank" rel="noopener" href="'+dirUrl(q)+'"><span class="flip" style="display:flex">'+ic("route",16)+'</span>'+t("route")+'</a>';
+  if(c)h+='<a class="btn ghost sm" target="_blank" rel="noopener" href="'+certLink(p)+'" style="color:var(--ok)">'+ic("badge",16)+t("viewCert")+'</a>';
+  return h+'</div></div></div>';
+}
+function placeCards(list,ctx){
+  var a=list.filter(isCert),b=list.filter(function(p){return !isCert(p)});
+  function sec(cls,icn,title,sub,arr){
+    if(!arr.length)return "";
+    return '<div><div class="sec"><span class="sec-ic '+cls+'">'+ic(icn,20)+'</span><div><b>'+title+' <span class="cnt">'+arr.length+'</span></b><small>'+sub+'</small></div></div><div class="list">'+arr.map(function(p){return placeCard(p,ctx)}).join("")+'</div></div>';
+  }
+  if(!list.length)return '<p class="note">'+t("none")+'</p>';
+  return sec("ok","badge",t("certT"),t("certS"),a)+sec("warn","leaf",t("ingT"),t("ingS"),b);
+}
+function mapEmbed(q){return '<div class="mapbox"><iframe title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="https://maps.google.com/maps?q='+encodeURIComponent(q)+'&z=14&output=embed"></iframe></div>'}
+function nearView(u){
+  var n=S.near;
+  var h=modeSeg(true)+'<p class="note" style="margin:-6px 0 0">'+t("leftS")+': <b>'+qtxt(u,"near")+'</b></p>'+(left(u,"near")===0?outBox():"");
+  var off=n.busy||n.loc||left(u,"near")===0;
+  h+='<div class="card"><div class="field"><label for="q">'+t("place")+'</label><input class="in" id="q" data-in="nq" value="'+esc(n.q)+'" autocomplete="off"></div><div class="btns"><button class="btn ghost" data-a="geo"'+(off?" disabled":"")+'>'+ic("loc",18)+t("myLoc")+'</button><button class="btn" data-a="near"'+(off?" disabled":"")+'>'+ic("pin",18)+t("go")+'</button></div></div>';
+  if(n.loc)h+='<div class="card busy"><div class="spin"></div><span>'+t("locating")+'</span></div>';
+  if(n.busy)h+='<div class="card busy"><div class="spin"></div><span>'+t("busy").replace("…","")+'…</span></div>';
+  if(n.err)h+='<div class="err" role="alert">'+esc(n.err)+'</div>';
+  if(n.fail)h+='<a class="btn" target="_blank" rel="noopener" href="'+mapUrl(DB.lang==="id"?"restoran halal terdekat":"halal restaurant near me")+'">'+ic("pin",18)+t("mapsNear")+'</a>';
+  if(n.info&&n.list)h+='<p class="note" style="margin:0">'+esc(n.info)+'</p>';
+  if(n.list){
+    var mq=n.coords?("halal restaurant near "+n.coords.lat.toFixed(5)+","+n.coords.lng.toFixed(5)):("halal restaurant "+n.q);
+    h+=mapEmbed(mq)+placeCards(n.list,n.q)+'<a class="btn ghost" target="_blank" rel="noopener" href="'+mapUrl(mq)+'">'+ic("ext",18)+t("map")+'</a>';
+  }
+  h+='<p class="note">'+t("nearN")+'</p>';
+  return h;
+}
+function expView(u){
+  var e=S.exp;
+  var h='<p class="note" style="margin:0">'+t("leftS")+': <b>'+qtxt(u,"exp")+'</b></p>'+(left(u,"exp")===0?outBox():"")+'<div class="card"><div class="field"><label for="cc">'+t("country")+'</label><select class="in" id="cc" data-ch="cc">'+CODES.map(function(c){return '<option value="'+c+'"'+(c===e.cc?" selected":"")+'>'+esc(regionName(c))+'</option>'}).join("")+'</select></div><button class="btn" data-a="explore"'+(e.busy||left(u,"exp")===0?" disabled":"")+'>'+ic("globe",18)+t("go")+'</button></div>';
+  if(e.busy)h+='<div class="card busy"><div class="spin"></div><span>'+t("busy").replace("…","")+'…</span></div>';
+  if(e.err)h+='<div class="err" role="alert">'+esc(e.err)+'</div>';
+  if(e.data){
+    if(e.data.tips&&e.data.tips.length)h+='<div><p class="h2">'+t("tips")+'</p><div class="card"><ul style="margin:0;padding-inline-start:18px">'+e.data.tips.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div></div>';
+    if(e.data.picks&&e.data.picks.length)h+=placeCards(e.data.picks,regionName(e.cc));
+  }
+  h+='<p class="note">'+t("nearN")+'</p>';
+  return h;
+}
+function accView(u){
+  var p=isPrem(u),l=left(u,"scan");
+  var h='<div class="card"><div class="k"><span>'+t("name")+'</span><b>'+esc(u.name)+'</b></div><div class="k"><span>'+t("phone")+'</span><b dir="ltr">'+esc(u.phone)+'</b></div><div class="k"><span>'+t("plan")+'</span><b>'+t(p?"prem":"free")+'</b></div>'+
+  (p?'<div class="k"><span>'+t("until")+'</span><b>'+fmtDate(u.premiumUntil)+'</b></div>':'<div class="k"><span>'+t("left")+'</span><b>'+l+' / '+FREE+'</b></div>')+'</div>';
+  if(!p)h+='<button class="btn" data-a="go" data-v="premium">'+ic("crown",18)+t("up")+'</button>';
+  h+='<div class="card"><div class="field" style="margin:0"><label for="lang2">'+t("lang")+'</label><select class="in" id="lang2" data-ch="lang">'+Object.keys(LANGS).map(function(k){return '<option value="'+k+'"'+(k===DB.lang?" selected":"")+'>'+LANGS[k]+'</option>'}).join("")+'</select></div></div>';
+  h+='<div><p class="h2">'+t("hist")+'</p>'+histRows(u,10)+'</div>';
+  h+='<button class="btn ghost" data-a="logout">'+t("out2")+'</button>';
+  return h;
+}
+function premView(u){
+  var p=isPrem(u);
+  if(S.pay==="done"){
+    return '<div class="card" style="text-align:center"><div style="color:var(--ok);display:flex;justify-content:center">'+ic("check",44)+'</div><p style="font-size:20px;font-weight:800;margin:8px 0 2px">'+t("paid")+'</p><p class="note" style="margin:0">'+t("until")+' '+fmtDate(u.premiumUntil)+'</p></div><button class="btn" data-a="paydone">'+t("nHome")+'</button>';
+  }
+  var h='<div class="card" style="text-align:center"><div style="color:var(--gold);display:flex;justify-content:center">'+ic("crown",36)+'</div><p style="font-size:20px;font-weight:800;margin:6px 0 2px">SeeHalal Premium</p><p class="note" style="margin:0">'+t("scan")+': '+t("unl")+'</p></div>';
+  if(p)h+='<p class="note">'+t("until")+' '+fmtDate(u.premiumUntil)+'</p>';
+  h+='<div class="card"><p class="h2" style="text-align:center">'+t("mo")+'</p><div class="step"><button data-a="mm" aria-label="−">−</button><output>'+S.months+'</output><button data-a="mp" aria-label="+">+</button></div>'+
+  '<div style="text-align:center;margin-top:12px"><b style="font-size:22px">Rp.xxx</b> <span class="note">'+t("per")+'</span><div class="note" style="margin-top:2px">Rp.xxx × '+S.months+' '+t("mo")+'</div></div></div>';
+  h+='<div class="meth">'+["QRIS","Transfer","E-Wallet"].map(function(m){return '<button data-a="meth" data-v="'+m+'" aria-pressed="'+(S.method===m)+'">'+m+'</button>'}).join("")+'</div>';
+  h+='<button class="btn" data-a="pay"'+(S.pay==="busy"?" disabled":"")+'>'+(S.pay==="busy"?'<span class="spin" style="width:18px;height:18px;border-color:rgba(255,255,255,.4);border-top-color:#fff"></span>':ic("crown",18))+t("pay")+' · Rp.xxx × '+S.months+'</button>';
+  h+='<p class="note" style="text-align:center">'+t("sim")+'</p>';
+  return h;
+}
+
+function shell(){
+  var u=me();var s=S.scr;var tabs=["home","scan","near","explore","account"];
+  var titles={scan:t("scan"),near:t("nearT"),explore:t("expT"),account:t("nAcc"),premium:t("premT")};
+  var h='<header class="hd pad">';
+  if(s==="home"){
+    h+='<div class="brand">'+logo(30)+'<b>SeeHalal</b></div><span class="pill'+(isPrem(u)?' gold':'')+'">'+(isPrem(u)?ic("crown",14):'')+t(isPrem(u)?"prem":"free")+'</span>';
+  }else{
+    h+='<button class="iconbtn" data-a="back" aria-label="'+t("back")+'"><span class="flip" style="display:flex">'+ic("back",22)+'</span></button><h1>'+esc(titles[s]||"")+'</h1>';
+  }
+  h+='</header><main class="pad">';
+  h+=s==="home"?homeView(u):s==="scan"?scanView(u):s==="near"?nearView(u):s==="explore"?expView(u):s==="account"?accView(u):premView(u);
+  h+='</main>';
+  var items=[["home","home","nHome"],["scan","scan","nScan"],["near","pin","nNear"],["explore","globe","nExp"],["account","user","nAcc"]];
+  h+='<nav class="nav pad" aria-label="Menu">'+items.map(function(it){return '<button data-a="tab" data-v="'+it[0]+'"'+(s===it[0]?' aria-current="page"':'')+'>'+ic(it[1],22)+'<span>'+t(it[2])+'</span></button>'}).join("")+'</nav>';
+  return h;
+}
+
+function render(){
+  document.documentElement.lang=DB.lang;
+  app.setAttribute("dir",DB.lang==="ar"?"rtl":"ltr");
+  var a=document.activeElement,id=a&&a.id,pos=a&&a.selectionStart;
+  app.innerHTML=S.scr==="auth"||!me()?authView():shell();
+  if(id&&(a.tagName==="INPUT")){var el=document.getElementById(id);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}
+  var v=document.getElementById("vid");
+  if(v&&S.cam.stream){v.srcObject=S.cam.stream;try{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}
+}
+
+function setFile(f){
+  if(S.url){try{URL.revokeObjectURL(S.url)}catch(e){}}
+  S.file=f;S.url=URL.createObjectURL(f);S.res=null;render();
+}
+function openCam(){
+  S.cam.err="";
+  var md=navigator.mediaDevices;
+  if(!md||!md.getUserMedia){document.getElementById("snap").click();return}
+  md.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}},audio:false}).then(function(st){
+    if(S.scr!=="scan"){st.getTracks().forEach(function(x){x.stop()});return}
+    S.cam.stream=st;S.res=null;render();
+  }).catch(function(){S.cam.err=t("camErr");render()});
+}
+function shoot(){
+  var v=document.getElementById("vid");if(!v||!v.videoWidth)return;
+  var c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;
+  c.getContext("2d").drawImage(v,0,0,c.width,c.height);
+  c.toBlob(function(b){if(!b)return;stopCam();setFile(new File([b],"scan.jpg",{type:"image/jpeg"}))},"image/jpeg",0.9);
+}
+function withTimeout(pr,ms){return new Promise(function(res,rej){var tm=setTimeout(function(){rej({code:"timeout"})},ms);pr.then(function(v){clearTimeout(tm);res(v)},function(e){clearTimeout(tm);rej(e)})})}
+function getJSON(url){return withTimeout(fetch(url).then(function(r){if(!r.ok)throw{code:"http"};return r.json()}),7000)}
+// 1) GPS perangkat
+function gpsPos(){
+  return new Promise(function(res,rej){
+    if(!navigator.geolocation||window.isSecureContext===false)return rej({code:"blocked"});
+    navigator.geolocation.getCurrentPosition(function(p){res({lat:p.coords.latitude,lng:p.coords.longitude,src:"gps"})},
+      function(e){rej({code:e&&e.code===1?"denied":"unavailable"})},
+      {enableHighAccuracy:false,timeout:10000,maximumAge:300000});
+  });
+}
+// 2) Cadangan: perkiraan lokasi dari jaringan (IP)
+function ipPos(){
+  return getJSON("https://ipwho.is/").then(function(d){
+    if(!d||d.success===false||d.latitude==null)throw{code:"ip"};
+    return {lat:+d.latitude,lng:+d.longitude,src:"ip",name:[d.city,d.region].filter(Boolean).join(", ")};
+  }).catch(function(){
+    return getJSON("https://get.geojs.io/v1/ip/geo.json").then(function(d){
+      if(!d||d.latitude==null)throw{code:"ip"};
+      return {lat:+d.latitude,lng:+d.longitude,src:"ip",name:[d.city,d.region].filter(Boolean).join(", ")};
+    });
+  });
+}
+function placeName(pos){
+  return getJSON("https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=14&lat="+pos.lat+"&lon="+pos.lng+"&accept-language="+DB.lang)
+    .then(function(d){var ad=(d&&d.address)||{};return [ad.suburb||ad.village||ad.neighbourhood||ad.city_district,ad.city||ad.town||ad.county||ad.state].filter(Boolean).join(", ")})
+    .catch(function(){return ""});
+}
+function useLoc(){
+  var n=S.near;if(n.busy||n.loc)return;
+  n.loc=true;n.err="";n.info="";n.fail=false;render();
+  var gpsErr=null;
+  gpsPos().catch(function(e){gpsErr=e;return ipPos()}).then(function(pos){
+    n.coords={lat:pos.lat,lng:pos.lng};
+    if(pos.src==="ip")n.info=t("locIp");
+    return (pos.src==="gps"?placeName(pos):Promise.resolve(pos.name||"")).then(function(name){
+      n.loc=false;n.q=name||(pos.lat.toFixed(4)+", "+pos.lng.toFixed(4));render();runNear();
+    });
+  }).catch(function(){
+    n.loc=false;n.fail=true;n.err=gpsErr&&gpsErr.code==="denied"?t("locDenied"):t("locErr");render();
+  });
+}
+
+function digits(s){return String(s||"").replace(/\D/g,"")}
+function loginAs(ph){DB.session=ph;save();S.scr="home";S.stack=[];S.f={name:"",phone:"",code:""};S.err="";S.step=1;S.am="login";S.res=null;S.file=null;S.url=null;render()}
+
+function consume(u,r){
+  bump(u,"scan");
+  u.history=u.history||[];u.history.unshift({t:Date.now(),product:r.product,status:r.status,mode:DB.mode});
+  u.history=u.history.slice(0,20);save();
+}
+function modeText(){
+  return DB.mode==="id"
+   ?"INDONESIA mode (strict): say halal only if a valid Indonesian halal logo (MUI or BPJPH) is visible, or every ingredient is clearly plant-based or otherwise clearly permissible. Animal-derived or unclear ingredients without a halal logo mean doubtful. Pork, lard or alcohol mean not halal."
+   :"ABROAD mode: an official halal certificate is NOT required. Judge by ingredients and visible logos: pork and pork derivatives, lard, alcohol (wine, beer, mirin, rum), non-halal gelatin, carmine (E120), L-cysteine from hair or feathers, animal rennet, and unclear animal-derived emulsifiers (E471, E472) are the issues. Clearly plant-based or sea-based ingredients are fine. A halal logo from a recognised body counts as supporting evidence.";
+}
+function errMsg(e){var c=e&&e.code;return (c==="not_granted"||c==="images_unavailable"||c==="sampling_disabled"||c==="not_declared"||c==="capability_disabled"||c==="capability_removed")?t("noai"):t("err")}
+
+var API="/api/ai";
+function parseJSON(text){
+  try{return JSON.parse(text)}catch(e){}
+  var m=/```(?:json)?\s*([\s\S]*?)```/.exec(text);
+  if(m){try{return JSON.parse(m[1])}catch(e){}}
+  var a=text.search(/[\[{]/),b=Math.max(text.lastIndexOf("}"),text.lastIndexOf("]"));
+  if(a>=0&&b>a){try{return JSON.parse(text.slice(a,b+1))}catch(e){}}
+  throw {code:"invalid_json"};
+}
+function toDataUrl(file){
+  return new Promise(function(res,rej){
+    var img=new Image(),u=URL.createObjectURL(file);
+    img.onload=function(){
+      var s=Math.min(1,1280/Math.max(img.width,img.height)),c=document.createElement("canvas");
+      c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",0.85));
+    };
+    img.onerror=function(){URL.revokeObjectURL(u);rej({code:"image_rejected"})};
+    img.src=u;
+  });
+}
+function callAI(prompt,file){
+  // cache:false -> setiap scan dianalisis ulang (bukan memutar ulang jawaban lama); images harus berupa array
+  if(sample)return sample.json(prompt,file?{images:[file],modelTier:"default",cache:false}:{modelTier:"default",cache:false});
+  var p=file?toDataUrl(file):Promise.resolve(null);
+  return p.then(function(img){
+    return fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:prompt,image:img})});
+  }).then(function(r){
+    if(!r.ok)throw {code:r.status===429?"rate_limited":"upstream_error"};
+    return r.json();
+  }).then(function(d){return parseJSON(String(d.text||""))});
+}
+function analyze(){
+  var u=me();if(!S.file||S.busy)return;
+  if(left(u,"scan")<=0){S.res={out:true};render();return}
+  S.busy=true;S.res=null;render();
+  var prompt="You are a careful halal food-label analyst. The attached photo shows a food package (front, logo and/or ingredients list). "+modeText()+
+   " Never claim halal unless the evidence is visible. If the image is not a food package or the text is unreadable, set readable to false, status to \"syubhat\", and say why in reasons. "+
+   "Reply with ONLY a JSON object: {\"product\": short product name as printed (empty string if unknown), \"status\": \"halal\" or \"syubhat\" or \"haram\", \"readable\": true or false, \"reasons\": array of at most 4 short strings naming the specific ingredients or logos behind the verdict, \"advice\": one short sentence}. Write reasons and advice in "+LNAME[DB.lang]+".";
+  callAI(prompt,S.file).then(function(r){
+    r=r||{};
+    var st=["halal","syubhat","haram"].indexOf(r.status)>=0?r.status:"syubhat";
+    var res={product:String(r.product||""),status:st,reasons:Array.isArray(r.reasons)?r.reasons.slice(0,4).map(String):[],advice:r.advice?String(r.advice):""};
+    if(r.readable!==false)consume(u,res);
+    S.res=res;
+  }).catch(function(e){S.res={err:errMsg(e)}}).then(function(){S.busy=false;render()});
+}
+var CERT_SPEC=" Field rules: \"cert\" is true ONLY if the place holds a halal certificate from a recognised body (e.g. BPJPH/MUI, JAKIM, MUIS, HMC, a national Muslim association) that you are confident about; otherwise false. \"certBody\" is that body's name, or an empty string. \"certNo\" is the certificate number only if you actually know it, otherwise an empty string; never invent one. For cert false, \"basis\"/\"why\" must say why the ingredients are considered halal.";
+function runNear(){
+  var n=S.near;if(n.busy)return;
+  if(!n.q.trim()){return}
+  var u=me();if(left(u,"near")<=0){n.out=true;render();return}n.out=false;
+  n.busy=true;n.err="";n.list=null;render();
+  var where="\""+n.q.trim()+"\""+(n.coords?" (GPS "+n.coords.lat.toFixed(5)+", "+n.coords.lng.toFixed(5)+")":"");
+  var prompt="List up to 8 places to eat in or near "+where+" that suit a Muslim traveler. "+(DB.mode==="id"?"Prefer places with an Indonesian halal certificate (BPJPH/MUI) or that are widely known to be halal.":"Prefer halal-certified, Muslim-owned or widely known halal-friendly places.")+
+   " Include both kinds: places that hold an official halal certificate, and places whose food is halal by ingredients (Muslim-owned, no pork, no alcohol) but have no certificate. Only include real, well-known places you are confident exist; return fewer rather than guess."+CERT_SPEC+
+   " Reply with ONLY a JSON array of {\"name\": string, \"kind\": cuisine or type, \"area\": neighborhood, \"cert\": boolean, \"certBody\": string, \"certNo\": string, \"basis\": short reason it is considered halal, \"tip\": optional short tip}. Write kind, basis and tip in "+LNAME[DB.lang]+"; keep names as they are known locally.";
+  callAI(prompt,null).then(function(r){n.list=Array.isArray(r)?r.slice(0,8):[];bump(u,"near")}).catch(function(e){n.err=errMsg(e)}).then(function(){n.busy=false;render()});
+}
+function runExp(){
+  var e=S.exp;if(e.busy)return;
+  var u=me();if(left(u,"exp")<=0){e.out=true;render();return}e.out=false;
+  e.busy=true;e.err="";e.data=null;render();
+  var cn=new Intl.DisplayNames(["en"],{type:"region"}).of(e.cc);
+  var prompt="A Muslim traveler is going to "+cn+". "+(DB.mode==="id"?"":"Halal certification is not required, but ingredients must be halal. ")+"Recommend halal food there. Reply with ONLY a JSON object {\"tips\": array of 3 short tips for spotting halal food in that country (local terms, logos, typical places), \"picks\": array of up to 6 {\"name\": a real, well-known halal restaurant or halal food area, \"city\": city, \"kind\": cuisine or dish, \"cert\": boolean, \"certBody\": string, \"certNo\": string, \"why\": short reason}}. Mix certified places with halal-by-ingredients places that have no certificate."+CERT_SPEC+" Only include places you are confident exist. Write tips, kind and why in "+LNAME[DB.lang]+".";
+  callAI(prompt,null).then(function(r){e.data={tips:Array.isArray(r&&r.tips)?r.tips.map(String):[],picks:Array.isArray(r&&r.picks)?r.picks.slice(0,6):[]};bump(u,"exp")}).catch(function(x){e.err=errMsg(x)}).then(function(){e.busy=false;render()});
+}
+function doPay(){
+  var u=me();if(S.pay==="busy")return;
+  S.pay="busy";render();
+  setTimeout(function(){
+    var base=isPrem(u)?new Date(u.premiumUntil):new Date();
+    base.setDate(base.getDate()+30*S.months);
+    u.premiumUntil=base.toISOString();save();S.pay="done";render();
+  },1400);
+}
+
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest("[data-a]");if(!b)return;
+  var a=b.getAttribute("data-a"),v=b.getAttribute("data-v");
+  if(a==="back")return back();
+  if(a==="tab")return tab(v);
+  if(a==="go"){S.pay="idle";return go(v)}
+  if(a==="mode"){DB.mode=v;save();return render()}
+  if(a==="am"){S.am=S.am==="login"?"register":"login";S.step=1;S.err="";S.f.code="";return render()}
+  if(a==="regback"){S.step=1;S.err="";S.f.code="";return render()}
+  if(a==="demo")return loginAs(v);
+  if(a==="login"){
+    var ph=normPhone(S.f.phone),u=DB.users[ph];
+    if(!u){S.err=t("nfPhone");return render()}
+    var nIn=normName(S.f.name),nAcc=normName(u.name);
+    // Nama dianggap cocok jika sama persis atau nama depannya sama
+    if(nIn!==nAcc&&nIn.split(" ")[0]!==nAcc.split(" ")[0]){S.err=t("nfName");return render()}
+    return loginAs(ph);
+  }
+  if(a==="reg1"){
+    var p2=normPhone(S.f.phone);
+    if(S.f.name.trim().length<2||p2.length<8||p2.length>15){S.err=t("bad");return render()}
+    if(DB.users[p2]){S.err=t("used");return render()}
+    S.otp=String(1000+Math.floor(Math.random()*9000));S.step=2;S.err="";S.f.code="";return render();
+  }
+  if(a==="verify"){
+    if(S.f.code.trim()!==S.otp){S.err=t("otpBad");return render()}
+    var p3=normPhone(S.f.phone);
+    DB.users[p3]={name:S.f.name.trim().replace(/\s+/g," "),phone:p3,premiumUntil:null,usage:{m:"",c:0},history:[]};
+    return loginAs(p3);
+  }
+  if(a==="logout"){DB.session=null;save();S.scr="auth";S.stack=[];S.am="login";S.step=1;return render()}
+  if(a==="pick"){stopCam();return document.getElementById("pick").click()}
+  if(a==="camopen")return openCam();
+  if(a==="shoot")return shoot();
+  if(a==="camclose"){stopCam();return render()}
+  if(a==="geo")return useLoc();
+  if(a==="analyze")return analyze();
+  if(a==="again"){stopCam();S.res=null;S.file=null;if(S.url){try{URL.revokeObjectURL(S.url)}catch(e){}}S.url=null;return render()}
+  if(a==="near")return runNear();
+  if(a==="explore")return runExp();
+  if(a==="mp"){S.months=Math.min(24,S.months+1);return render()}
+  if(a==="mm"){S.months=Math.max(1,S.months-1);return render()}
+  if(a==="meth"){S.method=v;return render()}
+  if(a==="pay")return doPay();
+  if(a==="paydone"){S.pay="idle";S.months=1;return tab("home")}
+});
+document.addEventListener("input",function(ev){
+  var k=ev.target.getAttribute&&ev.target.getAttribute("data-in");if(!k)return;
+  if(k==="nq"){S.near.q=ev.target.value;S.near.coords=null}else S.f[k]=ev.target.value;
+});
+document.addEventListener("keydown",function(ev){
+  if(ev.key!=="Enter")return;var k=ev.target.getAttribute&&ev.target.getAttribute("data-in");
+  if(k==="nq")runNear();
+});
+document.addEventListener("change",function(ev){
+  var el=ev.target,k=el.getAttribute&&el.getAttribute("data-ch");
+  if(k==="lang"){DB.lang=el.value;save();render()}
+  if(k==="cc"){S.exp.cc=el.value;S.exp.data=null;S.exp.err="";render()}
+});
+["pick","snap"].forEach(function(id){
+  document.getElementById(id).addEventListener("change",function(ev){
+    var f=ev.target.files&&ev.target.files[0];if(!f)return;
+    ev.target.value="";setFile(f);
+  });
+});
+render();
+})();
+</script>
+
+</body></html>
